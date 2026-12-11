@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/field.gd" id="2_field"]
+[ext_resource type="Script" path="res://scripts/paddle.gd" id="3_paddle"]
+[ext_resource type="Script" path="res://scripts/ball.gd" id="4_ball"]
+
+[node name="Game" type="Node2D"]
+
+[node name="Field" type="Node2D" parent="."]
+script = ExtResource("2_field")
+
+[node name="LeftPaddle" type="Node2D" parent="."]
+position = Vector2(48, 324)
+script = ExtResource("3_paddle")
+
+[node name="RightPaddle" type="Node2D" parent="."]
+position = Vector2(1104, 324)
+script = ExtResource("3_paddle")
+color = Color(1, 0.6235, 0.2627, 1)
+
+[node name="Ball" type="Node2D" parent="."]
+position = Vector2(576, 324)
+script = ExtResource("4_ball")

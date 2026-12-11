@@ -14,6 +14,7 @@ const SERVE_DELAY := 0.8
 @onready var ball: Ball = $Ball
 @onready var left_score_label: Label = $UI/LeftScore
 @onready var right_score_label: Label = $UI/RightScore
+@onready var hint_label: Label = $UI/HintLabel
 @onready var overlay: ColorRect = $UI/Overlay
 @onready var message_label: Label = $UI/MessageLabel
 @onready var message_hint: Label = $UI/MessageHint
@@ -27,6 +28,7 @@ var is_game_over := false
 
 func _ready() -> void:
     update_score_labels()
+    update_hint()
     start_serve()
 
 func _physics_process(delta: float) -> void:
@@ -44,11 +46,16 @@ func _unhandled_input(event: InputEvent) -> void:
     if event is InputEventKey and event.pressed and not event.echo:
         if event.keycode == KEY_R and is_game_over:
             get_tree().reload_current_scene()
+        elif event.keycode == KEY_ESCAPE:
+            get_tree().change_scene_to_file("res://scenes/menu.tscn")
 
 func move_paddles(delta: float) -> void:
     left_paddle.move(Input.get_axis("left_up", "left_down"), delta)
-    var computer_target := ball.position.y if ball.velocity.x > 0.0 else Field.CENTER.y
-    right_paddle.move_towards(computer_target, COMPUTER_SPEED, delta)
+    if GameState.two_players:
+        right_paddle.move(Input.get_axis("right_up", "right_down"), delta)
+    else:
+        var computer_target := ball.position.y if ball.velocity.x > 0.0 else Field.CENTER.y
+        right_paddle.move_towards(computer_target, COMPUTER_SPEED, delta)
 
 func move_ball(delta: float) -> void:
     ball.position += ball.velocity * delta
@@ -116,8 +123,11 @@ func finish_game() -> void:
     is_game_over = true
     ball.velocity = Vector2.ZERO
     ball.visible = false
-    message_label.text = "YOU WIN!" if left_score > right_score else "YOU LOSE!"
-    message_hint.text = "R - PLAY AGAIN"
+    if GameState.two_players:
+        message_label.text = "PLAYER 1 WINS!" if left_score > right_score else "PLAYER 2 WINS!"
+    else:
+        message_label.text = "YOU WIN!" if left_score > right_score else "YOU LOSE!"
+    message_hint.text = "R - PLAY AGAIN      ESC - MENU"
     overlay.visible = true
     message_label.visible = true
     message_hint.visible = true
@@ -125,3 +135,9 @@ func finish_game() -> void:
 func update_score_labels() -> void:
     left_score_label.text = str(left_score)
     right_score_label.text = str(right_score)
+
+func update_hint() -> void:
+    if GameState.two_players:
+        hint_label.text = "W/S - LEFT PADDLE      UP/DOWN - RIGHT PADDLE      ESC - MENU"
+    else:
+        hint_label.text = "W/S - MOVE PADDLE      ESC - MENU"

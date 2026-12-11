@@ -1,0 +1,87 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/menu.gd" id="1_menu"]
+[ext_resource type="Script" path="res://scripts/menu_background.gd" id="2_background"]
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Background" type="Node2D" parent="."]
+script = ExtResource("2_background")
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Layout" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="TitleLabel" type="Label" parent="Center/Layout"]
+custom_minimum_size = Vector2(620, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.98, 1, 1)
+theme_override_colors/font_shadow_color = Color(1, 0.62, 0.26, 0.85)
+theme_override_constants/shadow_offset_x = 6
+theme_override_constants/shadow_offset_y = 6
+theme_override_font_sizes/font_size = 140
+text = "PONG"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="Center/Layout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22, 0.91, 0.83, 1)
+theme_override_font_sizes/font_size = 22
+text = "CLASSIC ARCADE"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Center/Layout"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="PlayButton" type="Button" parent="Center/Layout"]
+custom_minimum_size = Vector2(360, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "PLAY"
+
+[node name="TwoPlayersButton" type="Button" parent="Center/Layout"]
+custom_minimum_size = Vector2(360, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "2 PLAYERS"
+
+[node name="QuitButton" type="Button" parent="Center/Layout"]
+custom_minimum_size = Vector2(360, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "QUIT"
+
+[node name="FooterLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -56.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.35, 0.47, 0.65, 1)
+theme_override_font_sizes/font_size = 15
+text = "W/S - LEFT PADDLE      UP/DOWN - RIGHT PADDLE      ESC - QUIT"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -17,5 +17,9 @@ func move(direction: float, delta: float) -> void:
     position.y += direction * PLAYER_SPEED * delta
     position.y = clampf(position.y, Field.PLAY_TOP + HEIGHT / 2.0, Field.PLAY_BOTTOM - HEIGHT / 2.0)
 
+func move_towards(target_y: float, speed: float, delta: float) -> void:
+    var clamped_target := clampf(target_y, Field.PLAY_TOP + HEIGHT / 2.0, Field.PLAY_BOTTOM - HEIGHT / 2.0)
+    position.y = move_toward(position.y, clamped_target, speed * delta)
+
 func get_rect() -> Rect2:
     return Rect2(position - Vector2(WIDTH, HEIGHT) / 2.0, Vector2(WIDTH, HEIGHT))
